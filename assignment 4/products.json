@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dot-grid",
+    "name": "Dot Grid Cards",
+    "price": 2900,
+    "image": "images/dot&grid.jpg",
+    "alt": "Dot grid cards"
+  },
+  {
+    "id": "lined",
+    "name": "Lined Cards",
+    "price": 2900,
+    "image": "images/lined.jpg",
+    "alt": "Lined cards"
+  },
+  {
+    "id": "graph",
+    "name": "Graph Cards",
+    "price": 2900,
+    "image": "images/graph.jpg",
+    "alt": "Graph cards"
+  },
+  {
+    "id": "blank",
+    "name": "Blank Cards",
+    "price": 2900,
+    "image": "images/blank.jpg",
+    "alt": "Blank cards"
+  },
+  {
+    "id": "task",
+    "name": "Task Cards",
+    "price": 3200,
+    "image": "images/task.jpg",
+    "alt": "Task cards"
+  },
+  {
+    "id": "card-holder",
+    "name": "Walnut Card Holder",
+    "price": 6500,
+    "image": "images/card-holder.jpg",
+    "alt": "Walnut card holder"
+  },
+  {
+    "id": "pen",
+    "name": "Brass Pen",
+    "price": 2400,
+    "image": "images/pen.jpg",
+    "alt": "Brass pen"
+  },
+  {
+    "id": "journal",
+    "name": "Leather Journal",
+    "price": 8900,
+    "image": "images/journal.jpg",
+    "alt": "Leather journal"
+  }
+]
