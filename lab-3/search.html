@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; width: 300px; margin: 60px auto; }
+    input { font-size: 18px; width: 100%; padding: 8px; box-sizing: border-box; }
+    li { font-size: 18px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Live Search</h1>
+
+  <input type="text" id="search" placeholder="Search products..." aria-label="Search products">
+  <ul id="list"></ul>
+
+  <script>
+    const products = ['Laptop', 'Mouse', 'Keyboard', 'Monitor', 'Headphones',
+                      'Phone', 'Charger', 'Speaker', 'Camera', 'Printer'];
+
+    const search = document.querySelector('#search');
+    const list = document.querySelector('#list');
+
+    // show the given names on the page
+    function showProducts(names) {
+      if (names.length === 0) {
+        list.innerHTML = '<li>No products found</li>';
+      } else {
+        list.innerHTML = names.map(name => '<li>' + name + '</li>').join('');
+      }
+    }
+
+    // runs every time the user types
+    search.addEventListener('input', () => {
+      const text = search.value.trim().toLowerCase();
+      const matches = products.filter(name => name.toLowerCase().includes(text));
+      showProducts(matches);
+    });
+
+    // show all 10 products at the start
+    showProducts(products);
+  </script>
+</body>
+</html>

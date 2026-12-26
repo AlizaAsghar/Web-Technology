@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantity Stepper</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 60px; }
+    button { font-size: 24px; width: 50px; }
+    span { font-size: 24px; margin: 0 20px; }
+  </style>
+</head>
+<body>
+  <h1>Quantity Stepper</h1>
+
+  <button id="minus" aria-label="Decrease">-</button>
+  <span id="number">1</span>
+  <button id="plus" aria-label="Increase">+</button>
+
+  <script>
+    let quantity = 1;
+    const number = document.querySelector('#number');
+
+    // + button: add 1
+    document.querySelector('#plus').addEventListener('click', () => {
+      quantity = quantity + 1;
+      number.textContent = quantity;
+    });
+
+    // - button: subtract 1, but never go below 1
+    document.querySelector('#minus').addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity = quantity - 1;
+        number.textContent = quantity;
+      }
+    });
+  </script>
+</body>
+</html>
