@@ -177,7 +177,8 @@ if (checkoutForm) {
   renderSummary();
 
   // Assignment 3 part 3: block submission if any field is invalid
-  checkoutForm.addEventListener('submit', (event) => {
+  // Assignment 4 part 6: async, because we now wait for the server
+  checkoutForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const results = Object.keys(rules).map(validateField);
@@ -190,12 +191,65 @@ if (checkoutForm) {
       return;
     }
 
-    cart = [];
-    saveCart();
-    updateCartCount();
-    renderSummary();
-    checkoutForm.reset();
-    document.querySelector('#form-success').hidden = false;
+    // Assignment 4 part 6: only a logged-in user can order
+    if (!localStorage.getItem('token')) {
+      goToLogin();
+      return;
+    }
+
+    // Assignment 4 part 6: send the cart and address to the orders API
+    const orderError = document.querySelector('#order-error');
+    const orderBtn = checkoutForm.querySelector('button[type="submit"]');
+    const success = document.querySelector('#form-success');
+    orderError.textContent = '';
+    success.hidden = true;
+    orderBtn.disabled = true;               // stops a double click ordering twice
+
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + localStorage.getItem('token'),
+        },
+        body: JSON.stringify({
+          items: cart.map(item => ({ id: item.id, qty: item.qty })),
+          shipping: {
+            name: document.querySelector('#name').value.trim(),
+            email: document.querySelector('#email').value.trim(),
+            phone: document.querySelector('#phone').value.trim(),
+            address: document.querySelector('#address').value.trim(),
+          },
+        }),
+      });
+      const data = await response.json();
+
+      // token missing or expired, so log in again
+      if (response.status === 401) {
+        logout();
+        goToLogin();
+        return;
+      }
+
+      if (!response.ok) {
+        orderError.textContent = data.error;
+        return;
+      }
+
+      // order saved, now empty the cart
+      cart = [];
+      saveCart();
+      updateCartCount();
+      renderSummary();
+      checkoutForm.reset();
+      success.textContent = 'Thank you! Your order has been placed. Order number: ' + data.orderId;
+      success.hidden = false;
+    } catch (error) {
+      orderError.textContent = 'Could not reach the server. Please try again.';
+      console.error('Could not place order:', error);
+    } finally {
+      orderBtn.disabled = false;
+    }
   });
 
   // Assignment 3 part 3: re-check a field when the user leaves it
@@ -287,4 +341,118 @@ async function loadProductDetail() {
 
 if (detailBtn) {
   loadProductDetail();
+}
+
+// Assignment 4 part 5: remember or forget the logged-in user
+function saveLogin(data) {
+  localStorage.setItem('token', data.token);
+  localStorage.setItem('userName', data.name);
+}
+
+function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('userName');
+}
+
+// Assignment 4 part 5: go to login, then come back to checkout after it
+function goToLogin() {
+  sessionStorage.setItem('backToCheckout', 'yes');
+  location.href = 'login.html';
+}
+
+// Assignment 4 part 5: header shows Login, or Logout (name) when logged in
+const authLink = document.querySelector('#auth-link');
+
+if (authLink && localStorage.getItem('token')) {
+  authLink.textContent = 'Logout (' + localStorage.getItem('userName') + ')';
+  authLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    logout();
+    location.href = 'index.html';
+  });
+}
+
+// Assignment 4 part 5: send the login or register form to the API
+async function sendAuthForm(form, url, body) {
+  const errorEl = document.querySelector('#auth-error');
+  const button = form.querySelector('button[type="submit"]');
+  errorEl.textContent = '';
+  button.disabled = true;
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      errorEl.textContent = data.error;     // e.g. "Wrong email or password"
+      return;
+    }
+
+    saveLogin(data);
+
+    const backToCheckout = sessionStorage.getItem('backToCheckout');
+    sessionStorage.removeItem('backToCheckout');
+    location.href = backToCheckout ? 'checkout.html' : 'index.html';
+  } catch (error) {
+    errorEl.textContent = 'Could not reach the server. Please try again.';
+    console.error('Login/register failed:', error);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// Assignment 4 part 5: check the password box is long enough
+function validatePassword(minLength, message) {
+  const input = document.querySelector('#password');
+  const isValid = input.value.length >= minLength;
+
+  document.querySelector('#password-error').textContent = isValid ? '' : message;
+  input.classList.toggle('is-invalid', !isValid);
+  return isValid;
+}
+
+// Assignment 4 part 5: register page (reuses the Assignment 3 regex rules)
+const registerForm = document.querySelector('#register-form');
+
+if (registerForm) {
+  registerForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const results = [
+      validateField('name'),
+      validateField('email'),
+      validatePassword(8, 'Password must be at least 8 characters.'),
+    ];
+    if (!results.every(ok => ok)) return;
+
+    sendAuthForm(registerForm, '/api/auth/register', {
+      name: document.querySelector('#name').value.trim(),
+      email: document.querySelector('#email').value.trim(),
+      password: document.querySelector('#password').value,
+    });
+  });
+}
+
+// Assignment 4 part 5: login page
+const loginForm = document.querySelector('#login-form');
+
+if (loginForm) {
+  loginForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const results = [
+      validateField('email'),
+      validatePassword(1, 'Please enter your password.'),
+    ];
+    if (!results.every(ok => ok)) return;
+
+    sendAuthForm(loginForm, '/api/auth/login', {
+      email: document.querySelector('#email').value.trim(),
+      password: document.querySelector('#password').value,
+    });
+  });
 }
