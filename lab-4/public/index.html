@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+</head>
+<body>
+  <h1>Products</h1>
+  <ul id="list">
+    <li>Loading...</li>
+  </ul>
+
+  <script>
+    const list = document.querySelector('#list');
+
+    async function loadProducts() {
+      try {
+        // ask the server for the products
+        const response = await fetch('/api/products');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        // turn the JSON into an array, then show each product
+        const products = await response.json();
+        list.innerHTML = products
+          .map(product => '<li>' + product.name + ' - Rs. ' + product.price + '</li>')
+          .join('');
+      } catch (error) {
+        list.innerHTML = '<li>Could not load products</li>';
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
