@@ -1,0 +1,24 @@
+// Part 1 Task 1: load the settings from the .env file
+require('dotenv').config();
+
+const express = require('express');
+const path = require('path');
+const productRoutes = require('./routes/products');
+
+const app = express();
+
+// Part 1 Task 1: use EJS to build the pages in the views folder
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// Part 1 Task 1: send css and images from the public folder
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Part 1 Task 1: home page and product page routes
+app.use('/', productRoutes);
+
+// Part 1 Task 1: use PORT from .env, or 3000 if it is not set
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});

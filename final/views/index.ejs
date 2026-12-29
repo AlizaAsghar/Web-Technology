@@ -1,0 +1,209 @@
+<%# Part 1 Task 1: add the shared header %>
+<%- include('partials/header') %>
+
+<section id="hero" class="hero">
+  <div class="container">
+    <h1>
+      Clear your desk. Own your day.
+    </h1>
+    <p>
+      Simple tools to keep your work in order.
+    </p>
+    <a href="#" class="btn btn-onHeroImg">Explore the collection!</a>
+  </div>
+</section>
+
+<section id="press" class="press d-none d-md-block" aria-label="As seen on">
+  <div class="container">
+    <p class="press-label">As seen on:</p>
+    <ul class="press-list">
+      <li class="press-1">The Daily Ledger</li>
+      <li class="press-2">Paper Review</li>
+      <li class="press-3">The Morning Post</li>
+      <li class="press-4">Workday</li>
+      <li class="press-5">Studio Weekly</li>  
+    </ul>
+  </div>
+</section>
+
+<section id="categories" class="categories">
+  <div class="container">
+    <h2 class="visually-hidden">Shop by category</h2>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+
+      <div class="col">
+        <a href="#products" class="category-tile">
+           <img src="/images/starterKit.jpg" alt="Starter kits">
+          <span>Starter kits</span>
+        </a>
+      </div>
+
+      <div class="col">
+        <a href="#products" class="category-tile">
+           <img src="/images/cards.jpg" alt="Cards">
+          <span>Cards</span>
+        </a>
+      </div>
+
+      <div class="col">
+        <a href="#products" class="category-tile">
+           <img src="/images/accessories.jpg" alt="Accessories">
+          <span>Accessories</span>
+        </a>
+      </div>
+
+      <div class="col">
+        <a href="#products" class="category-tile">
+           <img src="/images/journals.jpg" alt="Journals">
+          <span>Journals</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="featured" class="featured">
+  <div class="container">
+    <h2>Think better on paper</h2>
+    <p class="featured-intro">Your best work happens away from a screen. Write it, hold it, rearrange it.</p>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/dot-grid">
+            <img src="/images/dot&grid.jpg" class="card-img-top" alt="Dot grid cards">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/dot-grid">Dot Grid Cards</a></h3>
+            <p class="card-text">Rs. 2,900</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/lined">
+            <img src="/images/lined.jpg" class="card-img-top" alt="Lined cards">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/lined">Lined Cards</a></h3>
+            <p class="card-text">Rs. 2,900</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/graph">
+            <img src="/images/graph.jpg" class="card-img-top" alt="Graph cards">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/graph">Graph Cards</a></h3>
+            <p class="card-text">Rs. 2,900</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/blank">
+            <img src="/images/blank.jpg" class="card-img-top" alt="Blank cards">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/blank">Blank Cards</a></h3>
+            <p class="card-text">Rs. 2,900</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/task">
+            <img src="/images/task.jpg" class="card-img-top" alt="Task cards">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/task">Task Cards</a></h3>
+            <p class="card-text">Rs. 3,200</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/card-holder">
+            <img src="/images/card-holder.jpg" class="card-img-top" alt="Walnut card holder">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/card-holder">Walnut Card Holder</a></h3>
+            <p class="card-text">Rs. 6,500</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/pen">
+            <img src="/images/pen.jpg" class="card-img-top" alt="Brass pen">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/pen">Brass Pen</a></h3>
+            <p class="card-text">Rs. 2,400</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card h-100">
+          <a href="/products/journal">
+            <img src="/images/journal.jpg" class="card-img-top" alt="Leather journal">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title h5"><a href="/products/journal">Leather Journal</a></h3>
+            <p class="card-text">Rs. 8,900</p>
+            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="trust" class="trust" aria-label="Why shop with us">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      <div class="col">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <h2 class="h5">Independent studio</h2>
+        <p>No investors, just a small team making tools we use ourselves.</p>
+      </div>
+
+      <div class="col">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <h2 class="h5">Loved by customers</h2>
+        <p>Thousands of people have made the switch to paper.</p>
+      </div>
+
+      <div class="col">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        <h2 class="h5">Designed in Pakistan</h2>
+        <p>We take our time to get it right, not just get it out.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<%# Part 1 Task 1: add the shared footer %>
+<%- include('partials/footer') %>
