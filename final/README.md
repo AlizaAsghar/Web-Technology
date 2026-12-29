@@ -12,10 +12,14 @@
 
 ## How to run
 
-1. Copy `.env.example` to `.env`
-2. `npm install`
-3. `npm start`
-4. Open http://localhost:3000
+1. Start MongoDB
+2. Copy `.env.example` to `.env` and set the variables:
+   - `PORT`: the port for the site (3000 if not set)
+   - `MONGO_URI`: the MongoDB connection string
+3. `npm install`
+4. `npm run seed`
+5. `npm start`
+6. Open http://localhost:3000
 
 ## Routes
 
@@ -25,6 +29,8 @@
 ## Files changed
 
 - Task 1: `app.js`, `package.json`, `package-lock.json`, `.gitignore`, `.env.example`, `README.md`, `routes/products.js`, `views/index.ejs`, `views/product.ejs`, `views/partials/header.ejs`, `views/partials/footer.ejs`, `public/css/style.css`, `public/images/`
+- Task 2: `config/db.js`, `models/Product.js`, `seed.js`, `app.js`, `.env.example`, `README.md`
+- Completion PDF: `FA24-BCS-016-final.pdf`
 
 ## AI tools used
 

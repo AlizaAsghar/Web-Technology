@@ -3,6 +3,7 @@ require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
+const connectDB = require('./config/db');
 const productRoutes = require('./routes/products');
 
 const app = express();
@@ -19,6 +20,15 @@ app.use('/', productRoutes);
 
 // Part 1 Task 1: use PORT from .env, or 3000 if it is not set
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+
+// Part 1 Task 2: connect to the database first, then start the server
+connectDB().then(() => {
+  app.listen(PORT, (err) => {
+    // for example, when the port is already in use
+    if (err) {
+      console.error('Could not start the server: ' + err.message);
+      process.exit(1);
+    }
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
 });
