@@ -28,6 +28,9 @@
 - `GET /products/:id` shows one product, or a 404 page if it does not exist
 - `GET /cart` shows the cart with the subtotal, shipping and grand total
 - `POST /cart/add/:id` adds a product to the cart in the session
+- `POST /cart/update/:id` changes the quantity, 0 or less removes the product
+- `POST /cart/remove/:id` removes one product
+- `POST /cart/clear` empties the cart
 - Any other address shows the 404 page
 
 ## Files changed
@@ -37,6 +40,7 @@
 - Task 3: `routes/products.js`, `middleware/errors.js`, `views/index.ejs`, `views/product.ejs`, `views/404.ejs`, `views/500.ejs`, `public/css/style.css`, `app.js`, `README.md`
 - Task 4: `routes/cart.js`, `config/shop.js`, `app.js`, `views/partials/header.ejs`, `views/index.ejs`, `views/product.ejs`, `public/css/style.css`, `package.json`, `package-lock.json`, `.env.example`, `README.md`
 - Task 5: `views/cart.ejs`, `routes/cart.js`, `config/shop.js`, `views/partials/header.ejs`, `public/css/style.css`, `README.md`
+- Task 6: `routes/cart.js`, `views/cart.ejs`, `README.md`
 - Completion PDF: `FA24-BCS-016-final.pdf`
 
 ## AI tools used

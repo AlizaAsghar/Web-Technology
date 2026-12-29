@@ -73,13 +73,21 @@ router.get('/cart', async (req, res) => {
   const ids = cart.map((item) => item.productId);
   const products = await Product.find({ _id: { $in: ids } });
 
+  // Part 2 Task 6: drop items whose product was deleted from the database
+  const available = cart.filter((item) => products.some((product) => product.id === item.productId));
+  const dropped = cart.length - available.length;
+  if (dropped > 0) {
+    req.session.cart = available;
+    req.flash('error', `${dropped} item(s) removed from your cart because the product is no longer available`);
+    return res.redirect('/cart');
+  }
+
   // Part 2 Task 5: join each cart item with its product
   const items = cart
     .map((item) => ({
       product: products.find((product) => product.id === item.productId),
       qty: item.qty,
     }))
-    .filter((item) => item.product)
     .map((item) => ({ ...item, lineTotal: item.product.price * item.qty }));
 
   // Part 2 Task 5: totals, shipping is free from T
@@ -89,6 +97,64 @@ router.get('/cart', async (req, res) => {
   const amountLeft = FREE_SHIPPING_FROM - subtotal;
 
   res.render('cart', { items, subtotal, shipping, grandTotal, amountLeft });
+});
+
+// Part 2 Task 6: change the quantity of one product
+router.post('/cart/update/:id', async (req, res) => {
+  const { id } = req.params;
+  const cart = req.session.cart || [];
+  const item = cart.find((cartItem) => cartItem.productId === id);
+  if (!item) {
+    req.flash('error', 'That product is not in your cart');
+    return res.redirect('/cart');
+  }
+
+  // an empty box or text is not a quantity
+  const text = String(req.body?.qty ?? '').trim();
+  const qty = Number(text);
+  if (text === '' || !Number.isInteger(qty)) {
+    req.flash('error', 'Quantity must be a whole number');
+    return res.redirect('/cart');
+  }
+
+  // Part 2 Task 6: 0 or less removes the item
+  if (qty <= 0) {
+    req.session.cart = cart.filter((cartItem) => cartItem.productId !== id);
+    req.flash('success', 'Item removed from cart');
+    return res.redirect('/cart');
+  }
+
+  // a deleted product is dropped by the cart page
+  const product = await Product.findById(id);
+  if (!product) {
+    return res.redirect('/cart');
+  }
+
+  // Part 2 Task 6: same limits as Add to Cart
+  const limitError = checkLimit(product, qty);
+  if (limitError) {
+    req.flash('error', limitError);
+    return res.redirect('/cart');
+  }
+
+  item.qty = qty;
+  req.flash('success', `${product.name} updated`);
+  res.redirect('/cart');
+});
+
+// Part 2 Task 6: remove one product
+router.post('/cart/remove/:id', (req, res) => {
+  const cart = req.session.cart || [];
+  req.session.cart = cart.filter((item) => item.productId !== req.params.id);
+  req.flash('success', 'Item removed from cart');
+  res.redirect('/cart');
+});
+
+// Part 2 Task 6: empty the whole cart
+router.post('/cart/clear', (req, res) => {
+  req.session.cart = [];
+  req.flash('success', 'Cart cleared');
+  res.redirect('/cart');
 });
 
 module.exports = router;
