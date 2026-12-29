@@ -304,3 +304,21 @@ font-size: x-large;
   color: var(--brown);
   margin: 1rem 0 0;
 }
+
+/* Part 2 Task 7: cart count badge */
+.cart {
+  text-decoration: none;
+}
+
+.cart-badge {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 1rem;
+  background-color: var(--yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+  vertical-align: middle;
+}

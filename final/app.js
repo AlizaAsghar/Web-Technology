@@ -8,9 +8,14 @@ const path = require('path');
 const connectDB = require('./config/db');
 const productRoutes = require('./routes/products');
 const cartRoutes = require('./routes/cart');
+const requestLogger = require('./middleware/requestLogger');
+const pageData = require('./middleware/pageData');
 const { notFound, errorHandler } = require('./middleware/errors');
 
 const app = express();
+
+// Part 2 Task 7: log every request, first so that nothing is missed
+app.use(requestLogger);
 
 // Part 1 Task 1: use EJS to build the pages in the views folder
 app.set('view engine', 'ejs');
@@ -46,10 +51,9 @@ app.use(session({
 
 // Part 2 Task 4: messages that are shown once
 app.use(flash());
-app.use((req, res, next) => {
-  res.locals.flash = { success: req.flash('success'), error: req.flash('error') };
-  next();
-});
+
+// Part 2 Task 7: cart count and flash messages for the header, before the routes
+app.use(pageData);
 
 // Part 1 Task 1: home page and product page routes
 app.use('/', productRoutes);

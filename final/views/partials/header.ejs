@@ -27,6 +27,8 @@
       <%# Part 2 Task 5: the bag opens the cart page %>
       <a href="/cart" class="cart ms-auto me-3 ms-lg-3 me-lg-0 order-2 order-lg-3" aria-label="Shopping bag">
         <i class="bi bi-bag"></i>
+        <%# Part 2 Task 7: total quantity in the cart %>
+        <span class="cart-badge"><%= locals.cartCount || 0 %></span>
       </a>
 
       <!-- logo menu cart 

@@ -41,6 +41,7 @@
 - Task 4: `routes/cart.js`, `config/shop.js`, `app.js`, `views/partials/header.ejs`, `views/index.ejs`, `views/product.ejs`, `public/css/style.css`, `package.json`, `package-lock.json`, `.env.example`, `README.md`
 - Task 5: `views/cart.ejs`, `routes/cart.js`, `config/shop.js`, `views/partials/header.ejs`, `public/css/style.css`, `README.md`
 - Task 6: `routes/cart.js`, `views/cart.ejs`, `README.md`
+- Task 7: `middleware/requestLogger.js`, `middleware/pageData.js`, `app.js`, `views/partials/header.ejs`, `public/css/style.css`, `README.md`
 - Completion PDF: `FA24-BCS-016-final.pdf`
 
 ## AI tools used
