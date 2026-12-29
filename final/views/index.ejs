@@ -85,7 +85,10 @@
           <div class="card-body">
             <h3 class="card-title h5"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
             <p class="card-text"><%= formatPrice(product.price) %></p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+            <%# Part 2 Task 4: small form that adds one to the cart %>
+            <form action="/cart/add/<%= product.id %>" method="POST">
+              <button type="submit" class="btn w-100 addToCart">Add to Cart</button>
+            </form>
           </div>
         </div>
       </div>

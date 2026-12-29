@@ -233,3 +233,24 @@ font-size: x-large;
   color: var(--brown);
   margin: 0;
 }
+
+/* Part 2 Task 4: flash messages and quantity box */
+.flash {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.flash-success {
+  background-color: var(--olive);
+  color: #fff;
+}
+
+.flash-error {
+  background-color: var(--brown);
+  color: #fff;
+}
+
+.qty-input {
+  width: 5rem;
+}

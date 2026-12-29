@@ -53,3 +53,13 @@
     </div>
   </nav>
 </header>
+
+<%# Part 2 Task 4: success and error messages %>
+<% if (locals.flash) { %>
+  <% flash.success.forEach((message) => { %>
+    <div class="flash flash-success" role="status"><%= message %></div>
+  <% }) %>
+  <% flash.error.forEach((message) => { %>
+    <div class="flash flash-error" role="alert"><%= message %></div>
+  <% }) %>
+<% } %>

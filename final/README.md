@@ -16,6 +16,7 @@
 2. Copy `.env.example` to `.env` and set the variables:
    - `PORT`: the port for the site (3000 if not set)
    - `MONGO_URI`: the MongoDB connection string
+   - `SESSION_SECRET`: any long random text, used to sign the session cookie
 3. `npm install`
 4. `npm run seed`
 5. `npm start`
@@ -25,6 +26,7 @@
 
 - `GET /` shows the home page with all products from the database
 - `GET /products/:id` shows one product, or a 404 page if it does not exist
+- `POST /cart/add/:id` adds a product to the cart in the session
 - Any other address shows the 404 page
 
 ## Files changed
@@ -32,6 +34,7 @@
 - Task 1: `app.js`, `package.json`, `package-lock.json`, `.gitignore`, `.env.example`, `README.md`, `routes/products.js`, `views/index.ejs`, `views/product.ejs`, `views/partials/header.ejs`, `views/partials/footer.ejs`, `public/css/style.css`, `public/images/`
 - Task 2: `config/db.js`, `models/Product.js`, `seed.js`, `app.js`, `.env.example`, `README.md`
 - Task 3: `routes/products.js`, `middleware/errors.js`, `views/index.ejs`, `views/product.ejs`, `views/404.ejs`, `views/500.ejs`, `public/css/style.css`, `app.js`, `README.md`
+- Task 4: `routes/cart.js`, `config/shop.js`, `app.js`, `views/partials/header.ejs`, `views/index.ejs`, `views/product.ejs`, `public/css/style.css`, `package.json`, `package-lock.json`, `.env.example`, `README.md`
 - Completion PDF: `FA24-BCS-016-final.pdf`
 
 ## AI tools used

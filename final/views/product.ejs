@@ -17,7 +17,14 @@
         <p class="product-price mt-auto "><%= formatPrice(product.price) %></p>
         <%# Part 1 Task 3: stock status %>
         <p><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
-        <button type="button" class="btn w-100 addToCart">Add to Cart</button>
+        <%# Part 2 Task 4: form that also sends the quantity %>
+        <form action="/cart/add/<%= product.id %>" method="POST">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <label for="qty">Quantity</label>
+            <input type="number" id="qty" name="qty" class="form-control qty-input" min="1" value="1">
+          </div>
+          <button type="submit" class="btn w-100 addToCart">Add to Cart</button>
+        </form>
       </div>
 
     </div>
