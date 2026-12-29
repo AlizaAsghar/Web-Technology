@@ -69,113 +69,30 @@
     <h2>Think better on paper</h2>
     <p class="featured-intro">Your best work happens away from a screen. Write it, hold it, rearrange it.</p>
 
+    <%# Part 1 Task 3: message when the database has no products %>
+    <% if (products.length === 0) { %>
+      <p>No products available</p>
+    <% } else { %>
     <div class="row row-cols-2 row-cols-md-4 g-3">
 
+      <%# Part 1 Task 3: one card for each product in the database %>
+      <% products.forEach((product) => { %>
       <div class="col">
         <div class="card h-100">
-          <a href="/products/dot-grid">
-            <img src="/images/dot&grid.jpg" class="card-img-top" alt="Dot grid cards">
+          <a href="/products/<%= product.id %>">
+            <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>">
           </a>
           <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/dot-grid">Dot Grid Cards</a></h3>
-            <p class="card-text">Rs. 2,900</p>
+            <h3 class="card-title h5"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+            <p class="card-text"><%= formatPrice(product.price) %></p>
             <button type="button" class="btn w-100 addToCart">Add to Cart</button>
           </div>
         </div>
       </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/lined">
-            <img src="/images/lined.jpg" class="card-img-top" alt="Lined cards">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/lined">Lined Cards</a></h3>
-            <p class="card-text">Rs. 2,900</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/graph">
-            <img src="/images/graph.jpg" class="card-img-top" alt="Graph cards">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/graph">Graph Cards</a></h3>
-            <p class="card-text">Rs. 2,900</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/blank">
-            <img src="/images/blank.jpg" class="card-img-top" alt="Blank cards">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/blank">Blank Cards</a></h3>
-            <p class="card-text">Rs. 2,900</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/task">
-            <img src="/images/task.jpg" class="card-img-top" alt="Task cards">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/task">Task Cards</a></h3>
-            <p class="card-text">Rs. 3,200</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/card-holder">
-            <img src="/images/card-holder.jpg" class="card-img-top" alt="Walnut card holder">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/card-holder">Walnut Card Holder</a></h3>
-            <p class="card-text">Rs. 6,500</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/pen">
-            <img src="/images/pen.jpg" class="card-img-top" alt="Brass pen">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/pen">Brass Pen</a></h3>
-            <p class="card-text">Rs. 2,400</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card h-100">
-          <a href="/products/journal">
-            <img src="/images/journal.jpg" class="card-img-top" alt="Leather journal">
-          </a>
-          <div class="card-body">
-            <h3 class="card-title h5"><a href="/products/journal">Leather Journal</a></h3>
-            <p class="card-text">Rs. 8,900</p>
-            <button type="button" class="btn w-100 addToCart">Add to Cart</button>
-          </div>
-        </div>
-      </div>
+      <% }) %>
 
     </div>
+    <% } %>
   </div>
 </section>
 

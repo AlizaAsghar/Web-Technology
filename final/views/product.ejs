@@ -5,15 +5,18 @@
   <div class="container">
     <div class="row g-4">
 
+      <%# Part 1 Task 3: all details come from the database %>
       <div class="col-md-7">
-        <img src="/images/dot&grid.jpg" class="product-main" alt="Dot grid cards">
+        <img src="<%= product.image %>" class="product-main" alt="<%= product.name %>">
       </div>
 
       <div class="col-md-5 d-flex flex-column">
-        <h1>Dot Grid Cards</h1>
-        <p>A flexible grid of dots for sketching, planning, or writing without lines getting in the way.</p>
-        <p class="product-price mt-auto ">Rs. 2,900</p>
-        <p>455 reviews</p>
+        <p class="product-category"><%= product.category %></p>
+        <h1><%= product.name %></h1>
+        <p><%= product.description %></p>
+        <p class="product-price mt-auto "><%= formatPrice(product.price) %></p>
+        <%# Part 1 Task 3: stock status %>
+        <p><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
         <button type="button" class="btn w-100 addToCart">Add to Cart</button>
       </div>
 

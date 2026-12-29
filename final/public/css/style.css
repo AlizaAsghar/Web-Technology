@@ -215,3 +215,21 @@ font-size: x-large;
 .product-price {
   font-size: 1.5rem;
 }
+
+/* Part 1 Task 3: product category, 404 and 500 pages */
+.product-category {
+  color: var(--brown);
+  margin: 0;
+}
+
+.message-page {
+  padding: clamp(3rem, 10vw, 7rem) 0;
+  text-align: center;
+}
+
+.message-code {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: var(--brown);
+  margin: 0;
+}
