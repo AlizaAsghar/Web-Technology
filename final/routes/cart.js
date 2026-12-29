@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { MAX_QTY } = require('../config/shop');
+const { MAX_QTY, FREE_SHIPPING_FROM, SHIPPING_FEE } = require('../config/shop');
 
 const router = express.Router();
 
@@ -63,6 +63,32 @@ router.post('/cart/add/:id', async (req, res) => {
 
   req.flash('success', `${product.name} added to cart`);
   redirectBack(req, res);
+});
+
+// Part 2 Task 5: cart page
+router.get('/cart', async (req, res) => {
+  const cart = req.session.cart || [];
+
+  // Part 2 Task 5: get all products of the cart with one query
+  const ids = cart.map((item) => item.productId);
+  const products = await Product.find({ _id: { $in: ids } });
+
+  // Part 2 Task 5: join each cart item with its product
+  const items = cart
+    .map((item) => ({
+      product: products.find((product) => product.id === item.productId),
+      qty: item.qty,
+    }))
+    .filter((item) => item.product)
+    .map((item) => ({ ...item, lineTotal: item.product.price * item.qty }));
+
+  // Part 2 Task 5: totals, shipping is free from T
+  const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+  const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
+  const grandTotal = subtotal + shipping;
+  const amountLeft = FREE_SHIPPING_FROM - subtotal;
+
+  res.render('cart', { items, subtotal, shipping, grandTotal, amountLeft });
 });
 
 module.exports = router;

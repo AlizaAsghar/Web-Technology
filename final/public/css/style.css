@@ -254,3 +254,53 @@ font-size: x-large;
 .qty-input {
   width: 5rem;
 }
+
+/* Part 2 Task 5: cart page */
+.cart-page {
+  padding: 2rem 0;
+}
+
+.cart-table {
+  --bs-table-bg: transparent;
+}
+
+.cart-product {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+.cart-product img {
+  width: 80px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-summary {
+  max-width: 24rem;
+  margin-left: auto;
+  padding: 1.5rem;
+  background-color: var(--lightGrey);
+  border-radius: 8px;
+}
+
+.cart-summary p {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-summary .cart-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cart-summary .cart-note {
+  color: var(--brown);
+  margin: 1rem 0 0;
+}

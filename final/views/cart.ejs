@@ -1,0 +1,57 @@
+<%# Part 2 Task 5: cart page %>
+<%- include('partials/header') %>
+
+<main class="cart-page">
+  <div class="container">
+    <h1>Your cart</h1>
+
+    <% if (items.length === 0) { %>
+      <%# Part 2 Task 5: message for an empty cart %>
+      <p>Your cart is empty</p>
+      <a href="/" class="btn btn-onHeroImg">Back to the shop</a>
+    <% } else { %>
+
+      <div class="table-responsive">
+        <table class="table align-middle cart-table">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Price</th>
+              <th scope="col">Quantity</th>
+              <th scope="col" class="text-end">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <%# Part 2 Task 5: one row for each product in the cart %>
+            <% items.forEach((item) => { %>
+            <tr>
+              <td>
+                <a href="/products/<%= item.product.id %>" class="cart-product">
+                  <img src="<%= item.product.image %>" alt="<%= item.product.name %>">
+                  <%= item.product.name %>
+                </a>
+              </td>
+              <td><%= formatPrice(item.product.price) %></td>
+              <td><%= item.qty %></td>
+              <td class="text-end"><%= formatPrice(item.lineTotal) %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <%# Part 2 Task 5: totals calculated on the server %>
+      <div class="cart-summary">
+        <p><span>Subtotal</span> <span><%= formatPrice(subtotal) %></span></p>
+        <p><span>Shipping</span> <span><%= shipping === 0 ? 'Free' : formatPrice(shipping) %></span></p>
+        <p class="cart-total"><span>Grand total</span> <span><%= formatPrice(grandTotal) %></span></p>
+        <% if (amountLeft > 0) { %>
+          <p class="cart-note">Add <%= formatPrice(amountLeft) %> more for free shipping</p>
+        <% } %>
+      </div>
+
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
